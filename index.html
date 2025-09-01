@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeForge | Ultimate Web Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #0d0d0d; color: #0ff; overflow-x: hidden; }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: linear-gradient(270deg, #0ff, #ff00ff, #00ff00, #00ffff);
+      background-size: 800% 800%;
+      animation: gradientBG 20s ease infinite;
+      z-index: -1;
+      filter: blur(100px);
+    }
+
+    @keyframes gradientBG {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    header { text-align:center; padding:100px 20px; }
+    header h1 { font-size:4rem; color:#0ff; animation: typing 3s steps(20), glow 1.5s infinite alternate; white-space: nowrap; overflow: hidden; border-right: 4px solid #0ff; display:inline-block; }
+    header p { margin-top:10px; font-size:1.5rem; opacity:0.8; animation: fadeIn 2s ease-in 1s forwards; }
+
+    @keyframes typing { from { width: 0 } to { width: 15ch; } }
+    @keyframes glow { 0% {text-shadow:0 0 10px #0ff, 0 0 20px #0ff;} 100% {text-shadow:0 0 20px #0ff,0 0 40px #0ff,0 0 60px #0ff;} }
+    @keyframes fadeIn { from {opacity:0; transform: translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+    nav { display:flex; justify-content:center; gap:40px; padding:20px; background:#111; }
+    nav a { color:#0ff; text-decoration:none; font-weight:bold; transition:0.3s; position: relative; }
+    nav a::after { content: ''; position: absolute; width:0%; height:2px; bottom:-5px; left:0; background:#0ff; transition:0.3s; }
+    nav a:hover::after { width:100%; }
+
+    section { max-width:1200px; margin:60px auto; padding:0 20px; }
+    .card { background: rgba(255,255,255,0.05); padding:30px; margin-bottom:30px; border-radius:20px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-15px); box-shadow: 0 15px 40px rgba(0,255,255,0.7); }
+
+    h2 { font-size:2.5rem; margin-bottom:20px; text-shadow:0 0 5px #0ff, 0 0 10px #0ff; }
+    ul { list-style:none; }
+    ul li { margin-bottom:15px; font-size:1.2rem; transition:0.3s; }
+    ul li:hover { transform: translateX(10px); color:#fff; }
+
+    footer { text-align:center; padding:30px; background:#111; font-size:0.9rem; opacity:0.7; }
+
+    /* Contact Form */
+    form { display:flex; flex-direction:column; gap:15px; }
+    input, textarea { padding:15px; border-radius:12px; border:none; outline:none; font-size:1rem; background: rgba(0,255,255,0.05); color:#0ff; transition:0.3s; }
+    input:focus, textarea:focus { box-shadow:0 0 15px #0ff; background: rgba(0,255,255,0.2); }
+    button { padding:18px; background:#0ff; color:#000; border:none; border-radius:12px; font-weight:bold; cursor:pointer; transition:0.3s, transform 0.3s; }
+    button:hover { background:#fff; transform: scale(1.1); }
+
+    /* Section fade animations */
+    section { opacity:0; transform:translateY(50px); animation: fadeUp 1s forwards; }
+    section:nth-of-type(1){ animation-delay:0.5s; }
+    section:nth-of-type(2){ animation-delay:1s; }
+    section:nth-of-type(3){ animation-delay:1.5s; }
+    @keyframes fadeUp { from{opacity:0; transform:translateY(50px);} to{opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚀 CodeForge</h1>
+    <p>Ultimate Web Developer | Full-Stack Coder | Futuristic Designs</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <div class="card">
+      <h2>About Me</h2>
+      <p>I’m a passionate web developer creating futuristic, fully animated, responsive websites. I love crafting code that dazzles and performs seamlessly.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="card">
+      <h2>Projects</h2>
+      <ul>
+        <li>🌐 Portfolio Website with Animations</li>
+        <li>🛒 E-commerce Platform with Interactive UI</li>
+        <li>💬 Real-Time Chat App</li>
+        <li>⚡ Landing Pages with Neon & Hover Effects</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="card">
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 CodeForge | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
